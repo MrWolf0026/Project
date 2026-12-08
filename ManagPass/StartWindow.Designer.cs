@@ -125,6 +125,7 @@
             ExitBtn.TabIndex = 8;
             ExitBtn.Text = "Выйти";
             ExitBtn.UseVisualStyleBackColor = true;
+            ExitBtn.Click += ExitBtn_Click;
             // 
             // CreateBtn
             // 
@@ -134,6 +135,7 @@
             CreateBtn.TabIndex = 9;
             CreateBtn.Text = "Создать новый файл";
             CreateBtn.UseVisualStyleBackColor = true;
+            CreateBtn.Click += CreateBtn_Click;
             // 
             // menuStrip1
             // 

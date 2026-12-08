@@ -30,13 +30,15 @@
         {
             label3 = new Label();
             groupBox2 = new GroupBox();
+            FilePass = new TextBox();
+            AgorithmType = new ComboBox();
             label4 = new Label();
-            button1 = new Button();
-            button2 = new Button();
+            AddGroup = new Button();
+            GeneratePass = new Button();
             label2 = new Label();
-            textBox3 = new TextBox();
+            Password = new TextBox();
             label1 = new Label();
-            textBox2 = new TextBox();
+            Login = new TextBox();
             panel1 = new Panel();
             ShowPass = new CheckBox();
             groupBox1 = new GroupBox();
@@ -46,11 +48,9 @@
             сохранитьToolStripMenuItem = new ToolStripMenuItem();
             файлToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
-            button3 = new Button();
+            DeleteGroup = new Button();
             groupBox3 = new GroupBox();
-            textBox1 = new TextBox();
-            comboBox1 = new ComboBox();
-            textBox4 = new TextBox();
+            isFile = new TextBox();
             groupBox2.SuspendLayout();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -69,8 +69,8 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(textBox4);
-            groupBox2.Controls.Add(comboBox1);
+            groupBox2.Controls.Add(FilePass);
+            groupBox2.Controls.Add(AgorithmType);
             groupBox2.Controls.Add(label4);
             groupBox2.Controls.Add(label3);
             groupBox2.Location = new Point(12, 504);
@@ -79,6 +79,22 @@
             groupBox2.TabIndex = 11;
             groupBox2.TabStop = false;
             groupBox2.Text = "Сохраниение";
+            // 
+            // FilePass
+            // 
+            FilePass.Location = new Point(176, 77);
+            FilePass.Name = "FilePass";
+            FilePass.Size = new Size(284, 38);
+            FilePass.TabIndex = 4;
+            // 
+            // AgorithmType
+            // 
+            AgorithmType.FormattingEnabled = true;
+            AgorithmType.Items.AddRange(new object[] { "AES_256", "MP3" });
+            AgorithmType.Location = new Point(206, 31);
+            AgorithmType.Name = "AgorithmType";
+            AgorithmType.Size = new Size(254, 39);
+            AgorithmType.TabIndex = 2;
             // 
             // label4
             // 
@@ -89,23 +105,23 @@
             label4.TabIndex = 1;
             label4.Text = "Пароль файла";
             // 
-            // button1
+            // AddGroup
             // 
-            button1.Location = new Point(12, 185);
-            button1.Name = "button1";
-            button1.Size = new Size(173, 52);
-            button1.TabIndex = 10;
-            button1.Text = "Добавить";
-            button1.UseVisualStyleBackColor = true;
+            AddGroup.Location = new Point(12, 185);
+            AddGroup.Name = "AddGroup";
+            AddGroup.Size = new Size(173, 52);
+            AddGroup.TabIndex = 10;
+            AddGroup.Text = "Добавить";
+            AddGroup.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // GeneratePass
             // 
-            button2.Location = new Point(6, 98);
-            button2.Name = "button2";
-            button2.Size = new Size(228, 55);
-            button2.TabIndex = 6;
-            button2.Text = "Сгенерировать";
-            button2.UseVisualStyleBackColor = true;
+            GeneratePass.Location = new Point(6, 98);
+            GeneratePass.Name = "GeneratePass";
+            GeneratePass.Size = new Size(228, 55);
+            GeneratePass.TabIndex = 6;
+            GeneratePass.Text = "Сгенерировать";
+            GeneratePass.UseVisualStyleBackColor = true;
             // 
             // label2
             // 
@@ -116,12 +132,13 @@
             label2.TabIndex = 3;
             label2.Text = "Пароль";
             // 
-            // textBox3
+            // Password
             // 
-            textBox3.Location = new Point(105, 47);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(355, 38);
-            textBox3.TabIndex = 2;
+            Password.Location = new Point(105, 47);
+            Password.Name = "Password";
+            Password.PasswordChar = '*';
+            Password.Size = new Size(355, 38);
+            Password.TabIndex = 2;
             // 
             // label1
             // 
@@ -132,21 +149,21 @@
             label1.TabIndex = 1;
             label1.Text = "Логин";
             // 
-            // textBox2
+            // Login
             // 
-            textBox2.Location = new Point(89, 3);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(371, 38);
-            textBox2.TabIndex = 0;
+            Login.Location = new Point(89, 3);
+            Login.Name = "Login";
+            Login.Size = new Size(371, 38);
+            Login.TabIndex = 0;
             // 
             // panel1
             // 
             panel1.Controls.Add(ShowPass);
-            panel1.Controls.Add(button2);
+            panel1.Controls.Add(GeneratePass);
             panel1.Controls.Add(label2);
-            panel1.Controls.Add(textBox3);
+            panel1.Controls.Add(Password);
             panel1.Controls.Add(label1);
-            panel1.Controls.Add(textBox2);
+            panel1.Controls.Add(Login);
             panel1.Location = new Point(12, 331);
             panel1.Name = "panel1";
             panel1.Size = new Size(466, 167);
@@ -161,6 +178,7 @@
             ShowPass.TabIndex = 7;
             ShowPass.Text = "Показать пароль";
             ShowPass.UseVisualStyleBackColor = true;
+            ShowPass.CheckedChanged += ShowPass_CheckedChanged;
             // 
             // groupBox1
             // 
@@ -194,11 +212,12 @@
             выйтиToolStripMenuItem.Name = "выйтиToolStripMenuItem";
             выйтиToolStripMenuItem.Size = new Size(67, 24);
             выйтиToolStripMenuItem.Text = "Выйти";
+            выйтиToolStripMenuItem.Click += выйтиToolStripMenuItem_Click;
             // 
             // сохранитьToolStripMenuItem
             // 
             сохранитьToolStripMenuItem.Name = "сохранитьToolStripMenuItem";
-            сохранитьToolStripMenuItem.Size = new Size(201, 26);
+            сохранитьToolStripMenuItem.Size = new Size(166, 26);
             сохранитьToolStripMenuItem.Text = "Сохранить";
             // 
             // файлToolStripMenuItem
@@ -215,22 +234,22 @@
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(10, 3, 0, 3);
-            menuStrip1.Size = new Size(490, 30);
+            menuStrip1.Size = new Size(489, 30);
             menuStrip1.TabIndex = 6;
             menuStrip1.Text = "menuStrip1";
             // 
-            // button3
+            // DeleteGroup
             // 
-            button3.Location = new Point(307, 185);
-            button3.Name = "button3";
-            button3.Size = new Size(171, 52);
-            button3.TabIndex = 12;
-            button3.Text = "Удалить";
-            button3.UseVisualStyleBackColor = true;
+            DeleteGroup.Location = new Point(307, 185);
+            DeleteGroup.Name = "DeleteGroup";
+            DeleteGroup.Size = new Size(171, 52);
+            DeleteGroup.TabIndex = 12;
+            DeleteGroup.Text = "Удалить";
+            DeleteGroup.UseVisualStyleBackColor = true;
             // 
             // groupBox3
             // 
-            groupBox3.Controls.Add(textBox1);
+            groupBox3.Controls.Add(isFile);
             groupBox3.Location = new Point(12, 28);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(466, 75);
@@ -238,38 +257,23 @@
             groupBox3.TabStop = false;
             groupBox3.Text = "Текущий файл";
             // 
-            // textBox1
+            // isFile
             // 
-            textBox1.Location = new Point(6, 31);
-            textBox1.Name = "textBox1";
-            textBox1.ReadOnly = true;
-            textBox1.Size = new Size(454, 38);
-            textBox1.TabIndex = 1;
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(206, 31);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(254, 39);
-            comboBox1.TabIndex = 2;
-            // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(176, 77);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(284, 38);
-            textBox4.TabIndex = 4;
+            isFile.Location = new Point(6, 31);
+            isFile.Name = "isFile";
+            isFile.ReadOnly = true;
+            isFile.Size = new Size(454, 38);
+            isFile.TabIndex = 1;
             // 
             // HomeWindow
             // 
             AutoScaleDimensions = new SizeF(13F, 31F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(490, 634);
+            ClientSize = new Size(489, 634);
             Controls.Add(groupBox3);
-            Controls.Add(button3);
+            Controls.Add(DeleteGroup);
             Controls.Add(groupBox2);
-            Controls.Add(button1);
+            Controls.Add(AddGroup);
             Controls.Add(panel1);
             Controls.Add(groupBox1);
             Controls.Add(nameGropList);
@@ -297,12 +301,12 @@
         private Label label3;
         private GroupBox groupBox2;
         private Label label4;
-        private Button button1;
-        private Button button2;
+        private Button AddGroup;
+        private Button GeneratePass;
         private Label label2;
-        private TextBox textBox3;
+        private TextBox Password;
         private Label label1;
-        private TextBox textBox2;
+        private TextBox Login;
         private Panel panel1;
         private GroupBox groupBox1;
         private TextBox nameGropBox;
@@ -311,11 +315,11 @@
         private ToolStripMenuItem сохранитьToolStripMenuItem;
         private ToolStripMenuItem файлToolStripMenuItem;
         private MenuStrip menuStrip1;
-        private Button button3;
+        private Button DeleteGroup;
         private GroupBox groupBox3;
-        private TextBox textBox1;
+        private TextBox isFile;
         private CheckBox ShowPass;
-        private TextBox textBox4;
-        private ComboBox comboBox1;
+        private TextBox FilePass;
+        private ComboBox AgorithmType;
     }
 }

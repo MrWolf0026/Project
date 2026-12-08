@@ -52,5 +52,43 @@ namespace ManagPass
                 }
             }
         }
+
+        private void ExitBtn_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void CreateBtn_Click(object sender, EventArgs e)
+        {
+            // 1. Проверяем, ввел ли пользователь пароль
+            if (string.IsNullOrWhiteSpace(PasswordBox.Text))
+            {
+                MessageBox.Show("Для создания нового файла необходимо ввести пароль!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                PasswordBox.Focus();
+                return;
+            }
+
+            // 2. Открываем диалог сохранения файла
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Password Manager Files (*.pmf)|*.pmf|All files (*.*)|*.*";
+                sfd.Title = "Создать новое хранилище паролей";
+                sfd.DefaultExt = "pmf";
+
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    // 3. Запоминаем выбранный путь
+                    string filePath = sfd.FileName;
+                    string password = WayBox.Text;
+
+                    // 4. Скрываем окно входа и открываем главное окно
+                    // Передаем путь, пароль и флаг, что файл новый (список записей будет пустым)
+                    HomeWindow mainForm = new HomeWindow(filePath, password, isNew: true);
+
+                    this.Hide();
+                    mainForm.ShowDialog();
+                }
+            }
+        }
     }
 }
