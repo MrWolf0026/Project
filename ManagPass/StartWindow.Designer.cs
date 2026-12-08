@@ -35,7 +35,7 @@
             groupBox3 = new GroupBox();
             groupBox2 = new GroupBox();
             WayBox = new TextBox();
-            button1 = new Button();
+            ReviewBtn = new Button();
             ExitBtn = new Button();
             CreateBtn = new Button();
             menuStrip1 = new MenuStrip();
@@ -91,7 +91,7 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(WayBox);
-            groupBox2.Controls.Add(button1);
+            groupBox2.Controls.Add(ReviewBtn);
             groupBox2.Location = new Point(6, 37);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(512, 136);
@@ -103,20 +103,19 @@
             // 
             WayBox.Location = new Point(6, 37);
             WayBox.Name = "WayBox";
-            WayBox.PasswordChar = '*';
             WayBox.ReadOnly = true;
             WayBox.Size = new Size(500, 38);
             WayBox.TabIndex = 4;
             // 
-            // button1
+            // ReviewBtn
             // 
-            button1.Location = new Point(379, 81);
-            button1.Name = "button1";
-            button1.Size = new Size(127, 48);
-            button1.TabIndex = 11;
-            button1.Text = "Обзор";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            ReviewBtn.Location = new Point(379, 81);
+            ReviewBtn.Name = "ReviewBtn";
+            ReviewBtn.Size = new Size(127, 48);
+            ReviewBtn.TabIndex = 11;
+            ReviewBtn.Text = "Обзор";
+            ReviewBtn.UseVisualStyleBackColor = true;
+            ReviewBtn.Click += button1_Click;
             // 
             // ExitBtn
             // 
@@ -193,7 +192,7 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem помощьToolStripMenuItem;
         private ToolTip toolTip1;
-        private Button button1;
+        private Button ReviewBtn;
         private GroupBox groupBox3;
         private GroupBox groupBox2;
     }

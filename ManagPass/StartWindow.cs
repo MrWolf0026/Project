@@ -6,12 +6,12 @@ namespace ManagPass
         {
             InitializeComponent();
 
-            toolTip1.SetToolTip(WayBox, "Для выбора файла дважджы нажмите ЛКМ.");
+            toolTip1.SetToolTip(WayBox, "Путь файла");
             toolTip1.SetToolTip(PasswordBox, "Здесь вводится пароль для открытия файла.");
-            toolTip1.SetToolTip(OpenBtn, "Открыть файл, послек ввода пароля.");
             toolTip1.SetToolTip(ExitBtn, "Закрыть приложение.");
             toolTip1.SetToolTip(CreateBtn, "Начало работы с пустым файлом.");
             toolTip1.SetToolTip(ShowPass, "Показать пароль.");
+            toolTip1.SetToolTip(ReviewBtn, "Выбрать файл с паролями.");
         }
 
         private void помощьToolStripMenuItem_Click(object sender, EventArgs e)
@@ -41,7 +41,16 @@ namespace ManagPass
 
         private void button1_Click(object sender, EventArgs e)
         {
-            
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Filter = "Password Manager Files (*.pmf)|*.pmf|All files (*.*)|*.*";
+                ofd.Title = "Выберите файл";
+
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    WayBox.Text = ofd.FileName;
+                }
+            }
         }
     }
 }
