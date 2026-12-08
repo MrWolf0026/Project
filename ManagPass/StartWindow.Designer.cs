@@ -48,9 +48,9 @@
             // ShowPass
             // 
             ShowPass.AutoSize = true;
-            ShowPass.Location = new Point(6, 118);
+            ShowPass.Location = new Point(6, 126);
             ShowPass.Name = "ShowPass";
-            ShowPass.Size = new Size(179, 29);
+            ShowPass.Size = new Size(213, 35);
             ShowPass.TabIndex = 0;
             ShowPass.Text = "Показать пароль";
             ShowPass.UseVisualStyleBackColor = true;
@@ -58,10 +58,10 @@
             // 
             // PasswordBox
             // 
-            PasswordBox.Location = new Point(90, 69);
+            PasswordBox.Location = new Point(105, 73);
             PasswordBox.Name = "PasswordBox";
             PasswordBox.PasswordChar = '*';
-            PasswordBox.Size = new Size(253, 32);
+            PasswordBox.Size = new Size(272, 38);
             PasswordBox.TabIndex = 3;
             // 
             // groupBox1
@@ -74,14 +74,14 @@
             groupBox1.Controls.Add(ShowPass);
             groupBox1.Location = new Point(12, 27);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(354, 166);
+            groupBox1.Size = new Size(385, 175);
             groupBox1.TabIndex = 4;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Пароль";
+            groupBox1.Text = "Открыть существующий файл";
             // 
             // OpenBtn
             // 
-            OpenBtn.Location = new Point(191, 107);
+            OpenBtn.Location = new Point(225, 118);
             OpenBtn.Name = "OpenBtn";
             OpenBtn.Size = new Size(152, 49);
             OpenBtn.TabIndex = 10;
@@ -91,9 +91,9 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(6, 72);
+            label2.Location = new Point(6, 76);
             label2.Name = "label2";
-            label2.Size = new Size(78, 25);
+            label2.Size = new Size(93, 31);
             label2.TabIndex = 6;
             label2.Text = "Пароль";
             // 
@@ -102,22 +102,22 @@
             label1.AutoSize = true;
             label1.Location = new Point(6, 34);
             label1.Name = "label1";
-            label1.Size = new Size(53, 25);
+            label1.Size = new Size(62, 31);
             label1.TabIndex = 5;
             label1.Text = "Путь";
             // 
             // WayBox
             // 
-            WayBox.Location = new Point(65, 31);
+            WayBox.Location = new Point(74, 31);
             WayBox.Name = "WayBox";
             WayBox.PasswordChar = '*';
             WayBox.ReadOnly = true;
-            WayBox.Size = new Size(278, 32);
+            WayBox.Size = new Size(303, 38);
             WayBox.TabIndex = 4;
             // 
             // ExitBtn
             // 
-            ExitBtn.Location = new Point(244, 199);
+            ExitBtn.Location = new Point(267, 208);
             ExitBtn.Name = "ExitBtn";
             ExitBtn.Size = new Size(122, 49);
             ExitBtn.TabIndex = 8;
@@ -126,7 +126,7 @@
             // 
             // CreateBtn
             // 
-            CreateBtn.Location = new Point(12, 199);
+            CreateBtn.Location = new Point(18, 208);
             CreateBtn.Name = "CreateBtn";
             CreateBtn.Size = new Size(226, 49);
             CreateBtn.TabIndex = 9;
@@ -135,17 +135,18 @@
             // 
             // menuStrip1
             // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { помощьToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(378, 24);
+            menuStrip1.Size = new Size(411, 28);
             menuStrip1.TabIndex = 10;
             menuStrip1.Text = "menuStrip1";
             // 
             // помощьToolStripMenuItem
             // 
             помощьToolStripMenuItem.Name = "помощьToolStripMenuItem";
-            помощьToolStripMenuItem.Size = new Size(68, 20);
+            помощьToolStripMenuItem.Size = new Size(83, 24);
             помощьToolStripMenuItem.Text = "Помощь";
             помощьToolStripMenuItem.Click += помощьToolStripMenuItem_Click;
             // 
@@ -155,9 +156,9 @@
             // 
             // StartWindow
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(13F, 31F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(378, 260);
+            ClientSize = new Size(411, 278);
             Controls.Add(CreateBtn);
             Controls.Add(ExitBtn);
             Controls.Add(groupBox1);
