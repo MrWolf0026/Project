@@ -122,6 +122,7 @@
             GeneratePass.TabIndex = 6;
             GeneratePass.Text = "Сгенерировать";
             GeneratePass.UseVisualStyleBackColor = true;
+            GeneratePass.Click += GeneratePass_Click;
             // 
             // label2
             // 
@@ -279,8 +280,10 @@
             Controls.Add(nameGropList);
             Controls.Add(menuStrip1);
             Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Margin = new Padding(5);
             Name = "HomeWindow";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Менеджер паролей";
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();

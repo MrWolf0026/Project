@@ -168,6 +168,7 @@
             Controls.Add(groupBox1);
             Controls.Add(menuStrip1);
             Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             MainMenuStrip = menuStrip1;
             Margin = new Padding(5);
             Name = "StartWindow";

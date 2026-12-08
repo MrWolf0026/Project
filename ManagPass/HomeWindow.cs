@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Security.Cryptography;
 
 namespace ManagPass
 {
@@ -75,6 +76,34 @@ namespace ManagPass
             {
                 Password.PasswordChar = '*';
             }
+        }
+
+        private void GeneratePass_Click(object sender, EventArgs e)
+        {
+            const string lowerCase = "abcdefghijklmnopqrstuvwxyz";
+            const string upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const string digits = "0123456789";
+            const string special = "!@#$%^&*()_+-=[]{}|;:,.<>?"; // Спецсимволы (по желанию можно убрать)
+
+            // Общий пул символов, из которых будем собирать пароль
+            string allChars = lowerCase + upperCase + digits + special;
+
+            // 2. Генерируем случайную длину от 10 до 18
+            // Метод GetInt32(10, 19) вернет число от 10 до 18 включительно (19 — не включается)
+            int length = RandomNumberGenerator.GetInt32(10, 19);
+
+            // 3. Собираем пароль
+            StringBuilder passwordBuilder = new StringBuilder();
+
+            for (int i = 0; i < length; i++)
+            {
+                // Получаем случайный индекс в пуле символов
+                int index = RandomNumberGenerator.GetInt32(allChars.Length);
+                passwordBuilder.Append(allChars[index]);
+            }
+
+            // 4. Выводим пароль в текстовое поле Password
+            Password.Text = passwordBuilder.ToString();
         }
     }
 
