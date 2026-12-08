@@ -27,7 +27,7 @@ namespace ManagPass
 
         private void ShowPass_CheckedChanged(object sender, EventArgs e)
         {
-            if(ShowPass.Checked == true)
+            if (ShowPass.Checked == true)
             {
                 PasswordBox.PasswordChar = '\0';
             }
@@ -37,6 +37,11 @@ namespace ManagPass
             {
                 PasswordBox.PasswordChar = '*';
             }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }

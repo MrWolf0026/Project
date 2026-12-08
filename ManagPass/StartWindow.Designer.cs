@@ -32,23 +32,25 @@
             ShowPass = new CheckBox();
             PasswordBox = new TextBox();
             groupBox1 = new GroupBox();
-            OpenBtn = new Button();
-            label2 = new Label();
-            label1 = new Label();
+            groupBox3 = new GroupBox();
+            groupBox2 = new GroupBox();
             WayBox = new TextBox();
+            button1 = new Button();
             ExitBtn = new Button();
             CreateBtn = new Button();
             menuStrip1 = new MenuStrip();
             помощьToolStripMenuItem = new ToolStripMenuItem();
             toolTip1 = new ToolTip(components);
             groupBox1.SuspendLayout();
+            groupBox3.SuspendLayout();
+            groupBox2.SuspendLayout();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // ShowPass
             // 
             ShowPass.AutoSize = true;
-            ShowPass.Location = new Point(6, 126);
+            ShowPass.Location = new Point(293, 81);
             ShowPass.Name = "ShowPass";
             ShowPass.Size = new Size(213, 35);
             ShowPass.TabIndex = 0;
@@ -58,66 +60,67 @@
             // 
             // PasswordBox
             // 
-            PasswordBox.Location = new Point(105, 73);
+            PasswordBox.Location = new Point(6, 37);
             PasswordBox.Name = "PasswordBox";
             PasswordBox.PasswordChar = '*';
-            PasswordBox.Size = new Size(272, 38);
+            PasswordBox.Size = new Size(500, 38);
             PasswordBox.TabIndex = 3;
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(OpenBtn);
-            groupBox1.Controls.Add(label2);
-            groupBox1.Controls.Add(label1);
-            groupBox1.Controls.Add(WayBox);
-            groupBox1.Controls.Add(PasswordBox);
-            groupBox1.Controls.Add(ShowPass);
+            groupBox1.Controls.Add(groupBox3);
+            groupBox1.Controls.Add(groupBox2);
             groupBox1.Location = new Point(12, 27);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(385, 175);
+            groupBox1.Size = new Size(528, 319);
             groupBox1.TabIndex = 4;
             groupBox1.TabStop = false;
             groupBox1.Text = "Открыть существующий файл";
             // 
-            // OpenBtn
+            // groupBox3
             // 
-            OpenBtn.Location = new Point(225, 118);
-            OpenBtn.Name = "OpenBtn";
-            OpenBtn.Size = new Size(152, 49);
-            OpenBtn.TabIndex = 10;
-            OpenBtn.Text = "Открыть";
-            OpenBtn.UseVisualStyleBackColor = true;
+            groupBox3.Controls.Add(PasswordBox);
+            groupBox3.Controls.Add(ShowPass);
+            groupBox3.Location = new Point(6, 179);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(512, 130);
+            groupBox3.TabIndex = 11;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Пароль";
             // 
-            // label2
+            // groupBox2
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(6, 76);
-            label2.Name = "label2";
-            label2.Size = new Size(93, 31);
-            label2.TabIndex = 6;
-            label2.Text = "Пароль";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(6, 34);
-            label1.Name = "label1";
-            label1.Size = new Size(62, 31);
-            label1.TabIndex = 5;
-            label1.Text = "Путь";
+            groupBox2.Controls.Add(WayBox);
+            groupBox2.Controls.Add(button1);
+            groupBox2.Location = new Point(6, 37);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(512, 136);
+            groupBox2.TabIndex = 14;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Путь";
             // 
             // WayBox
             // 
-            WayBox.Location = new Point(74, 31);
+            WayBox.Location = new Point(6, 37);
             WayBox.Name = "WayBox";
             WayBox.PasswordChar = '*';
             WayBox.ReadOnly = true;
-            WayBox.Size = new Size(303, 38);
+            WayBox.Size = new Size(500, 38);
             WayBox.TabIndex = 4;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(379, 81);
+            button1.Name = "button1";
+            button1.Size = new Size(127, 48);
+            button1.TabIndex = 11;
+            button1.Text = "Обзор";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // ExitBtn
             // 
-            ExitBtn.Location = new Point(267, 208);
+            ExitBtn.Location = new Point(418, 352);
             ExitBtn.Name = "ExitBtn";
             ExitBtn.Size = new Size(122, 49);
             ExitBtn.TabIndex = 8;
@@ -126,7 +129,7 @@
             // 
             // CreateBtn
             // 
-            CreateBtn.Location = new Point(18, 208);
+            CreateBtn.Location = new Point(12, 352);
             CreateBtn.Name = "CreateBtn";
             CreateBtn.Size = new Size(226, 49);
             CreateBtn.TabIndex = 9;
@@ -139,7 +142,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { помощьToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(411, 28);
+            menuStrip1.Size = new Size(551, 28);
             menuStrip1.TabIndex = 10;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -158,7 +161,7 @@
             // 
             AutoScaleDimensions = new SizeF(13F, 31F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(411, 278);
+            ClientSize = new Size(551, 411);
             Controls.Add(CreateBtn);
             Controls.Add(ExitBtn);
             Controls.Add(groupBox1);
@@ -169,7 +172,10 @@
             Name = "StartWindow";
             Text = "Окно входа";
             groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -183,12 +189,12 @@
         private GroupBox groupBox1;
         private Button ExitBtn;
         private Button CreateBtn;
-        private Label label2;
-        private Label label1;
         private TextBox WayBox;
-        private Button OpenBtn;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem помощьToolStripMenuItem;
         private ToolTip toolTip1;
+        private Button button1;
+        private GroupBox groupBox3;
+        private GroupBox groupBox2;
     }
 }
