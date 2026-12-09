@@ -21,37 +21,73 @@ namespace ManagPass
         // Список записей (пока пустой для нового файла)
         private List<PasswordRecord> _records = new List<PasswordRecord>();
 
-        public HomeWindow(string filePath, string password, bool isNew)
+        public HomeWindow(string filePath, string password, bool isNew, List<PasswordRecord> records = null, byte algoId = 1)
         {
             InitializeComponent();
+
+            toolTip1.SetToolTip(isFile, isFile.Text);
+            toolTip1.SetToolTip(AddGroup, "Добавить запись.");
+            toolTip1.SetToolTip(DeleteGroup, "Удалить запись.");
+            toolTip1.SetToolTip(nameGropBox, "Название запись.");
+            toolTip1.SetToolTip(Login, "Логин.");
+            toolTip1.SetToolTip(Password, "Пароль.");
+            toolTip1.SetToolTip(GeneratePass, "Сгенерировать пароль (10-18 символов).");
+            toolTip1.SetToolTip(AlgorithmType, "Выбор алгоритма шифрования файла.");
+            toolTip1.SetToolTip(FilePass, "Пароль для открытия файла.");
 
             _currentFilePath = filePath;
             _masterPassword = password;
 
-            // Отображаем путь в интерфейсе
+            // Заполняем ComboBox (если вы еще не сделали это вручную в свойствах)
+            AlgorithmType.Items.Clear();
+            AlgorithmType.Items.Add("AES-256-GCM");
+            AlgorithmType.Items.Add("ChaCha20-Poly1305");
+
             isFile.Text = _currentFilePath;
+            FilePass.Text = _masterPassword;
 
-            // Подставляем пароль в поле "Пароль файла"
-            FilePass.Text = password;
-
-            if (!isNew)
+            if (isNew)
             {
-                // ЗДЕСЬ ПОЗЖЕ БУДЕТ КОД РАСШИФРОВКИ И ЧТЕНИЯ ФАЙЛА
-                // (если файл открывается существующий)
+                _records = new List<PasswordRecord>();
+                AlgorithmType.SelectedIndex = 0; // По умолчанию AES
             }
             else
             {
-                // Для нового файла просто ставим алгоритм по умолчанию (например, AES)
-                AgorithmType.SelectedIndex = 0;
+                // Загружаем переданные записи
+                _records = records ?? new List<PasswordRecord>();
+
+                // Устанавливаем алгоритм, который был прочитан из файла
+                AlgorithmType.SelectedIndex = (algoId == 2) ? 1 : 0;
             }
 
-            // Обновляем ListBox (пока пустой)
-            //RefreshList();
+            // Обновляем список на экране
+            RefreshList();
         }
 
         private void nameGropList_SelectedIndexChanged(object sender, EventArgs e)
         {
             nameGropBox.Text = nameGropList.Text;
+
+            if (nameGropList.SelectedItem is PasswordRecord selectedRecord)
+            {
+                // Включаем защиту, чтобы TextChanged не сработал при программном заполнении
+                _isUpdatingUI = true;
+
+                nameGropBox.Text = selectedRecord.Title;
+                Login.Text = selectedRecord.Login;
+                Password.Text = selectedRecord.Password;
+
+                _isUpdatingUI = false; // Выключаем защиту
+            }
+            else
+            {
+                // Если ничего не выбрано, очищаем поля
+                _isUpdatingUI = true;
+                nameGropBox.Clear();
+                Login.Clear();
+                Password.Clear();
+                _isUpdatingUI = false;
+            }
         }
 
         private void помощьToolStripMenuItem_Click(object sender, EventArgs e)
@@ -175,7 +211,7 @@ namespace ManagPass
 
                 // 5. Определяем выбранный алгоритм по индексу ComboBox
                 // (0 - AES-256-GCM, 1 - ChaCha20-Poly1305)
-                int selectedIndex = AgorithmType.SelectedIndex;
+                int selectedIndex = AlgorithmType.SelectedIndex;
                 byte algoId = (selectedIndex == 1) ? (byte)2 : (byte)1; // 1 = AES, 2 = ChaCha
 
                 byte[] cipherBytes;
@@ -217,6 +253,92 @@ namespace ManagPass
         private void сохранитьToolStripMenuItem_Click(object sender, EventArgs e)
         {
             SaveFile();
+        }
+
+        private void Login_TextChanged(object sender, EventArgs e)
+        {
+            if (_isUpdatingUI) return;
+            if (nameGropList.SelectedItem is PasswordRecord selectedRecord)
+            {
+                selectedRecord.Login = Login.Text;
+            }
+        }
+
+        private void DeleteGroup_Click(object sender, EventArgs e)
+        {
+            // 1. Проверяем, выбрана ли какая-то запись в списке
+            if (nameGropList.SelectedItem is not PasswordRecord selectedRecord)
+            {
+                MessageBox.Show("Сначала выберите запись для удаления.", "Внимание",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // 2. Спрашиваем подтверждение (чтобы случайно не удалить нужное)
+            var result = MessageBox.Show($"Вы уверены, что хотите удалить запись \"{selectedRecord.Title}\"?",
+                                         "Подтверждение удаления",
+                                         MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (result == DialogResult.Yes)
+            {
+                // 3. Блокируем автосохранение, чтобы при очистке полей ничего не сломалось
+                _isUpdatingUI = true;
+
+                // 4. Удаляем из памяти и из списка на экране
+                _records.Remove(selectedRecord);
+                nameGropList.Items.Remove(selectedRecord);
+
+                // 5. Очищаем текстовые поля справа, так как запись удалена
+                nameGropBox.Clear();
+                Login.Clear();
+                Password.Clear();
+
+                // 6. Разблокируем автосохранение
+                _isUpdatingUI = false;
+            }
+        }
+
+        private void nameGropBox_Leave(object sender, EventArgs e)
+        {
+            // Если запись не выбрана, ничего не делаем
+            if (nameGropList.SelectedItem is not PasswordRecord selectedRecord) return;
+
+            // Если название изменилось, обновляем его
+            if (selectedRecord.Title != nameGropBox.Text)
+            {
+                selectedRecord.Title = nameGropBox.Text;
+
+                // Обновляем визуальный список
+                int currentIndex = nameGropList.SelectedIndex;
+
+                _isUpdatingUI = true; // Защита от сброса каретки и повторного вызова SelectedIndexChanged
+
+                nameGropList.Items[currentIndex] = selectedRecord;
+                nameGropList.SelectedIndex = currentIndex; // Возвращаем выделение на место
+
+                _isUpdatingUI = false;
+            }
+        }
+
+        private void Login_Leave(object sender, EventArgs e)
+        {
+            if (nameGropList.SelectedItem is PasswordRecord selectedRecord)
+            {
+                selectedRecord.Login = Login.Text;
+            }
+        }
+
+        private void Password_Leave(object sender, EventArgs e)
+        {
+            if (nameGropList.SelectedItem is PasswordRecord selectedRecord)
+            {
+                selectedRecord.Password = Password.Text;
+            }
+        }
+
+        private void HomeWindow_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit();
         }
     }
 

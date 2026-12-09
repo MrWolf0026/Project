@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System;
 using System.IO;
+using System.Text.Json;
 
 namespace ManagPass
 {
@@ -73,6 +74,40 @@ namespace ManagPass
             using var chacha = new ChaCha20Poly1305(key);
             chacha.Decrypt(nonce, cipherBytes, tag, plainBytes); //[reference:4]
             return plainBytes;
+        }
+        public static List<PasswordRecord> LoadVault(string filePath, string password, out byte algoId)
+        {
+            using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read))
+            using (BinaryReader reader = new BinaryReader(fs))
+            {
+                // 1. Читаем заголовок
+                string magic = Encoding.ASCII.GetString(reader.ReadBytes(4));
+                if (magic != "PWM1")
+                    throw new Exception("Неверный формат файла или файл поврежден.");
+
+                algoId = reader.ReadByte();
+                byte[] salt = reader.ReadBytes(SaltSize);
+                byte[] nonce = reader.ReadBytes(NonceSize);
+                byte[] tag = reader.ReadBytes(TagSize);
+
+                // Читаем оставшуюся часть файла (шифротекст)
+                long remainingBytes = fs.Length - fs.Position;
+                byte[] cipherBytes = reader.ReadBytes((int)remainingBytes);
+
+                // 2. Получаем ключ
+                byte[] key = DeriveKey(password, salt);
+
+                // 3. Расшифровываем
+                byte[] plainBytes;
+                if (algoId == 2)
+                    plainBytes = DecryptChaCha20(cipherBytes, key, nonce, tag);
+                else
+                    plainBytes = DecryptAesGcm(cipherBytes, key, nonce, tag);
+
+                // 4. Превращаем JSON обратно в список
+                string json = Encoding.UTF8.GetString(plainBytes);
+                return JsonSerializer.Deserialize<List<PasswordRecord>>(json);
+            }
         }
     }
 }

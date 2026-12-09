@@ -33,6 +33,7 @@
             PasswordBox = new TextBox();
             groupBox1 = new GroupBox();
             groupBox3 = new GroupBox();
+            OpenFile = new Button();
             groupBox2 = new GroupBox();
             WayBox = new TextBox();
             ReviewBtn = new Button();
@@ -50,7 +51,7 @@
             // ShowPass
             // 
             ShowPass.AutoSize = true;
-            ShowPass.Location = new Point(293, 81);
+            ShowPass.Location = new Point(7, 81);
             ShowPass.Name = "ShowPass";
             ShowPass.Size = new Size(213, 35);
             ShowPass.TabIndex = 0;
@@ -63,7 +64,7 @@
             PasswordBox.Location = new Point(6, 37);
             PasswordBox.Name = "PasswordBox";
             PasswordBox.PasswordChar = '*';
-            PasswordBox.Size = new Size(500, 38);
+            PasswordBox.Size = new Size(366, 38);
             PasswordBox.TabIndex = 3;
             // 
             // groupBox1
@@ -79,6 +80,7 @@
             // 
             // groupBox3
             // 
+            groupBox3.Controls.Add(OpenFile);
             groupBox3.Controls.Add(PasswordBox);
             groupBox3.Controls.Add(ShowPass);
             groupBox3.Location = new Point(6, 179);
@@ -87,6 +89,16 @@
             groupBox3.TabIndex = 11;
             groupBox3.TabStop = false;
             groupBox3.Text = "Пароль";
+            // 
+            // OpenFile
+            // 
+            OpenFile.Location = new Point(384, 24);
+            OpenFile.Name = "OpenFile";
+            OpenFile.Size = new Size(122, 100);
+            OpenFile.TabIndex = 9;
+            OpenFile.Text = "Открыть";
+            OpenFile.UseVisualStyleBackColor = true;
+            OpenFile.Click += OpenFile_Click;
             // 
             // groupBox2
             // 
@@ -173,6 +185,7 @@
             Margin = new Padding(5);
             Name = "StartWindow";
             Text = "Окно входа";
+            FormClosing += StartWindow_FormClosing;
             groupBox1.ResumeLayout(false);
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
@@ -198,5 +211,6 @@
         private Button ReviewBtn;
         private GroupBox groupBox3;
         private GroupBox groupBox2;
+        private Button OpenFile;
     }
 }

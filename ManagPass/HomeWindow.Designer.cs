@@ -28,10 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             label3 = new Label();
             groupBox2 = new GroupBox();
             FilePass = new TextBox();
-            AgorithmType = new ComboBox();
+            AlgorithmType = new ComboBox();
             label4 = new Label();
             AddGroup = new Button();
             GeneratePass = new Button();
@@ -44,13 +45,13 @@
             groupBox1 = new GroupBox();
             nameGropBox = new TextBox();
             nameGropList = new ListBox();
-            выйтиToolStripMenuItem = new ToolStripMenuItem();
             сохранитьToolStripMenuItem = new ToolStripMenuItem();
             файлToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             DeleteGroup = new Button();
             groupBox3 = new GroupBox();
             isFile = new TextBox();
+            toolTip1 = new ToolTip(components);
             groupBox2.SuspendLayout();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -70,7 +71,7 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(FilePass);
-            groupBox2.Controls.Add(AgorithmType);
+            groupBox2.Controls.Add(AlgorithmType);
             groupBox2.Controls.Add(label4);
             groupBox2.Controls.Add(label3);
             groupBox2.Location = new Point(12, 504);
@@ -87,14 +88,14 @@
             FilePass.Size = new Size(284, 38);
             FilePass.TabIndex = 4;
             // 
-            // AgorithmType
+            // AlgorithmType
             // 
-            AgorithmType.FormattingEnabled = true;
-            AgorithmType.Items.AddRange(new object[] { "AES-256-GCM", "ChaCha20-Poly1305" });
-            AgorithmType.Location = new Point(206, 31);
-            AgorithmType.Name = "AgorithmType";
-            AgorithmType.Size = new Size(254, 39);
-            AgorithmType.TabIndex = 2;
+            AlgorithmType.FormattingEnabled = true;
+            AlgorithmType.Items.AddRange(new object[] { "AES-256-GCM", "ChaCha20-Poly1305" });
+            AlgorithmType.Location = new Point(206, 31);
+            AlgorithmType.Name = "AlgorithmType";
+            AlgorithmType.Size = new Size(254, 39);
+            AlgorithmType.TabIndex = 2;
             // 
             // label4
             // 
@@ -107,9 +108,9 @@
             // 
             // AddGroup
             // 
-            AddGroup.Location = new Point(12, 185);
+            AddGroup.Location = new Point(307, 113);
             AddGroup.Name = "AddGroup";
-            AddGroup.Size = new Size(173, 52);
+            AddGroup.Size = new Size(173, 58);
             AddGroup.TabIndex = 10;
             AddGroup.Text = "Добавить";
             AddGroup.UseVisualStyleBackColor = true;
@@ -141,6 +142,7 @@
             Password.PasswordChar = '*';
             Password.Size = new Size(355, 38);
             Password.TabIndex = 2;
+            Password.Leave += Password_Leave;
             // 
             // label1
             // 
@@ -157,6 +159,7 @@
             Login.Name = "Login";
             Login.Size = new Size(371, 38);
             Login.TabIndex = 0;
+            Login.Leave += Login_Leave;
             // 
             // panel1
             // 
@@ -198,6 +201,7 @@
             nameGropBox.Name = "nameGropBox";
             nameGropBox.Size = new Size(454, 38);
             nameGropBox.TabIndex = 0;
+            nameGropBox.Leave += nameGropBox_Leave;
             // 
             // nameGropList
             // 
@@ -205,16 +209,9 @@
             nameGropList.ItemHeight = 31;
             nameGropList.Location = new Point(12, 113);
             nameGropList.Name = "nameGropList";
-            nameGropList.Size = new Size(466, 66);
+            nameGropList.Size = new Size(289, 128);
             nameGropList.TabIndex = 7;
             nameGropList.SelectedIndexChanged += nameGropList_SelectedIndexChanged;
-            // 
-            // выйтиToolStripMenuItem
-            // 
-            выйтиToolStripMenuItem.Name = "выйтиToolStripMenuItem";
-            выйтиToolStripMenuItem.Size = new Size(67, 24);
-            выйтиToolStripMenuItem.Text = "Выйти";
-            выйтиToolStripMenuItem.Click += выйтиToolStripMenuItem_Click;
             // 
             // сохранитьToolStripMenuItem
             // 
@@ -233,22 +230,23 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, выйтиToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(10, 3, 0, 3);
-            menuStrip1.Size = new Size(489, 30);
+            menuStrip1.Size = new Size(490, 30);
             menuStrip1.TabIndex = 6;
             menuStrip1.Text = "menuStrip1";
             // 
             // DeleteGroup
             // 
-            DeleteGroup.Location = new Point(307, 185);
+            DeleteGroup.Location = new Point(307, 177);
             DeleteGroup.Name = "DeleteGroup";
-            DeleteGroup.Size = new Size(171, 52);
+            DeleteGroup.Size = new Size(171, 60);
             DeleteGroup.TabIndex = 12;
             DeleteGroup.Text = "Удалить";
             DeleteGroup.UseVisualStyleBackColor = true;
+            DeleteGroup.Click += DeleteGroup_Click;
             // 
             // groupBox3
             // 
@@ -272,7 +270,7 @@
             // 
             AutoScaleDimensions = new SizeF(13F, 31F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(489, 634);
+            ClientSize = new Size(490, 634);
             Controls.Add(groupBox3);
             Controls.Add(DeleteGroup);
             Controls.Add(groupBox2);
@@ -287,6 +285,7 @@
             Name = "HomeWindow";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Менеджер паролей";
+            FormClosing += HomeWindow_FormClosing;
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             panel1.ResumeLayout(false);
@@ -316,7 +315,6 @@
         private GroupBox groupBox1;
         private TextBox nameGropBox;
         private ListBox nameGropList;
-        private ToolStripMenuItem выйтиToolStripMenuItem;
         private ToolStripMenuItem сохранитьToolStripMenuItem;
         private ToolStripMenuItem файлToolStripMenuItem;
         private MenuStrip menuStrip1;
@@ -325,6 +323,7 @@
         private TextBox isFile;
         private CheckBox ShowPass;
         private TextBox FilePass;
-        private ComboBox AgorithmType;
+        private ComboBox AlgorithmType;
+        private ToolTip toolTip1;
     }
 }
