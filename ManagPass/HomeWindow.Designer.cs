@@ -90,7 +90,7 @@
             // AgorithmType
             // 
             AgorithmType.FormattingEnabled = true;
-            AgorithmType.Items.AddRange(new object[] { "AES_256", "MP3" });
+            AgorithmType.Items.AddRange(new object[] { "AES-256-GCM", "ChaCha20-Poly1305" });
             AgorithmType.Location = new Point(206, 31);
             AgorithmType.Name = "AgorithmType";
             AgorithmType.Size = new Size(254, 39);
@@ -219,8 +219,9 @@
             // сохранитьToolStripMenuItem
             // 
             сохранитьToolStripMenuItem.Name = "сохранитьToolStripMenuItem";
-            сохранитьToolStripMenuItem.Size = new Size(166, 26);
+            сохранитьToolStripMenuItem.Size = new Size(224, 26);
             сохранитьToolStripMenuItem.Text = "Сохранить";
+            сохранитьToolStripMenuItem.Click += сохранитьToolStripMenuItem_Click;
             // 
             // файлToolStripMenuItem
             // 

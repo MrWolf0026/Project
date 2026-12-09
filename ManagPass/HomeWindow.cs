@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Security.Cryptography;
+using System.Text.Json;
 
 namespace ManagPass
 {
@@ -136,6 +137,7 @@ namespace ManagPass
             nameGropBox.Focus();
             nameGropBox.SelectAll();
         }
+
         private void RefreshList()
         {
             // 1. Полностью очищаем текущий список на экране
@@ -146,6 +148,75 @@ namespace ManagPass
             {
                 nameGropList.Items.Add(record);
             }
+        }
+
+        private void SaveFile()
+        {
+            try
+            {
+                // 1. Проверяем, что пароль не пустой
+                if (string.IsNullOrWhiteSpace(FilePass.Text))
+                {
+                    MessageBox.Show("Пароль файла не может быть пустым!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // 2. Сериализуем список записей в JSON
+                // (Предполагается, что _records — это ваш List<PasswordRecord>)
+                string jsonString = JsonSerializer.Serialize(_records);
+                byte[] plainBytes = Encoding.UTF8.GetBytes(jsonString);
+
+                // 3. Генерируем уникальную соль (Salt) для этого сохранения
+                byte[] salt = new byte[16];
+                RandomNumberGenerator.Fill(salt);
+
+                // 4. Получаем ключ шифрования из пароля и соли (PBKDF2)
+                byte[] key = VaultCrypto.DeriveKey(FilePass.Text, salt);
+
+                // 5. Определяем выбранный алгоритм по индексу ComboBox
+                // (0 - AES-256-GCM, 1 - ChaCha20-Poly1305)
+                int selectedIndex = AgorithmType.SelectedIndex;
+                byte algoId = (selectedIndex == 1) ? (byte)2 : (byte)1; // 1 = AES, 2 = ChaCha
+
+                byte[] cipherBytes;
+                byte[] nonce;
+                byte[] tag;
+
+                // 6. Шифруем данные
+                if (algoId == 2) // ChaCha20
+                {
+                    cipherBytes = VaultCrypto.EncryptChaCha20(plainBytes, key, out nonce, out tag);
+                }
+                else // AES-256-GCM
+                {
+                    cipherBytes = VaultCrypto.EncryptAesGcm(plainBytes, key, out nonce, out tag);
+                }
+
+                // 7. Записываем всё в файл
+                using (FileStream fs = new FileStream(_currentFilePath, FileMode.Create, FileAccess.Write))
+                using (BinaryWriter writer = new BinaryWriter(fs))
+                {
+                    writer.Write(Encoding.ASCII.GetBytes("PWM1")); // Магия (4 байта)
+                    writer.Write(algoId);                          // ID алгоритма (1 байт)
+                    writer.Write(salt);                            // Соль (16 байт)
+                    writer.Write(nonce);                           // Nonce (12 байт)
+                    writer.Write(tag);                             // Тег (16 байт)
+                    writer.Write(cipherBytes);                     // Зашифрованные данные
+                }
+
+                // 8. Сообщаем об успехе
+                MessageBox.Show("Файл успешно сохранён!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                // Если что-то пошло не так (например, нет прав на запись в папку)
+                MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void сохранитьToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SaveFile();
         }
     }
 
