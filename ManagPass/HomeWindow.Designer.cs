@@ -113,6 +113,7 @@
             AddGroup.TabIndex = 10;
             AddGroup.Text = "Добавить";
             AddGroup.UseVisualStyleBackColor = true;
+            AddGroup.Click += AddGroup_Click;
             // 
             // GeneratePass
             // 

@@ -105,6 +105,48 @@ namespace ManagPass
             // 4. Выводим пароль в текстовое поле Password
             Password.Text = passwordBuilder.ToString();
         }
+
+        private void AddGroup_Click(object sender, EventArgs e)
+        {
+            // 1. Блокируем автосохранение на время манипуляций со списком
+            _isUpdatingUI = true;
+
+            // 2. Создаем новую запись
+            var newRecord = new PasswordRecord
+            {
+                Title = "Новая запись",
+                Login = "",
+                Password = ""
+            };
+
+            // 3. Добавляем в наш список в памяти
+            _records.Add(newRecord);
+
+            // 4. Обновляем ListBox (перерисовываем элементы)
+            // Для этого нам понадобится метод RefreshList()
+            RefreshList();
+
+            // 5. Автоматически выбираем новую запись в списке
+            nameGropList.SelectedItem = newRecord;
+
+            // 6. Разблокируем автосохранение
+            _isUpdatingUI = false;
+
+            // 7. Ставим курсор в поле "Название", чтобы сразу можно было его изменить
+            nameGropBox.Focus();
+            nameGropBox.SelectAll();
+        }
+        private void RefreshList()
+        {
+            // 1. Полностью очищаем текущий список на экране
+            nameGropList.Items.Clear();
+
+            // 2. Проходимся по всем записям в памяти и добавляем их в ListBox
+            foreach (var record in _records)
+            {
+                nameGropList.Items.Add(record);
+            }
+        }
     }
 
     public class PasswordRecord
